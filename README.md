@@ -7,7 +7,7 @@ An emo / punk rock theme for [Spicetify](https://spicetify.app) with a fully ani
 ## Features
 
 - **Animated background**: a drifting black-and-white checkerboard, red smoke, rising embers, falling ash, film grain and scanlines.
-- **Punk guitarist**: an original character with a mohawk and a red guitar. While music plays he head-bangs, strums and bounces on the beat. When playback is paused he just sways.
+- **A live band**: two original characters on top of the player bar. The mohawk guitarist walks across the stage, plays a solo, then walks back to jam with the drummer. The long-haired drummer plays a real pattern with hi-hat, snare, kick, crashes and fills. When playback is paused, the guitarist leans by the drum kit and the drummer twirls a stick. Clicks go straight through them.
 - **Heartbeat glow**: pulses from the bottom of the screen while a track plays.
 - **Glitches**: short screen-tear bursts every few seconds.
 - **Punk UI**: Impact headlines with a red drop shadow, cards that tilt like taped-up gig flyers, a thrashing play button, a checkerboard strip on the player bar and a hazard-striped progress bar.
@@ -21,7 +21,7 @@ An emo / punk rock theme for [Spicetify](https://spicetify.app) with a fully ani
 
 ## Controls
 
-- **Ctrl + Alt + P** (Ctrl + Option + P on macOS) hides or shows the guitarist. Your choice is remembered.
+- **Ctrl + Alt + P** (Ctrl + Option + P on macOS) hides or shows the band. Your choice is remembered.
 - If your system has *Reduce motion* turned on, the background is drawn once as a still image.
 
 ## Install
