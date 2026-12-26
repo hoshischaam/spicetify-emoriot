@@ -1,0 +1,287 @@
+/* =========================================================
+   EmoRiot — emo / punk rock theme for Spicetify
+   Background animation lives in theme.js (#riot-bg canvas)
+   ========================================================= */
+
+:root {
+	--riot-display: Impact, Haettenschweiler, "Arial Narrow Bold", "Arial Black", sans-serif;
+	--riot-mono: "Courier New", Courier, monospace;
+	--riot-panel: rgba(8, 6, 8, 0.5);
+	--riot-panel-solid: rgba(8, 6, 8, 0.82);
+	--riot-edge: rgba(var(--spice-rgb-button), 0.28);
+}
+
+/* ---------- Let the canvas show through ---------- */
+html,
+body {
+	background: #070607 !important;
+}
+#riot-bg {
+	position: fixed;
+	inset: 0;
+	width: 100vw;
+	height: 100vh;
+	z-index: 0;
+	pointer-events: none;
+}
+#main {
+	position: relative;
+	z-index: 1;
+}
+#main,
+.Root,
+.Root__top-container {
+	background: transparent !important;
+}
+
+/* Panels: translucent black with a thin bloody edge */
+.Root__nav-bar,
+.Root__main-view,
+.Root__right-sidebar {
+	--background-base: var(--riot-panel);
+	--background-elevated-base: var(--riot-panel-solid);
+	background: transparent !important;
+}
+.Root__nav-bar > *,
+.Root__main-view > *,
+.Root__right-sidebar > * {
+	background-color: var(--riot-panel) !important;
+	box-shadow: inset 0 0 0 1px var(--riot-edge);
+}
+.Root__now-playing-bar,
+.Root__now-playing-bar > *,
+.main-nowPlayingBar-nowPlayingBar {
+	background: transparent !important;
+}
+.Root__globalNav {
+	background: transparent !important;
+}
+
+/* Remove Spotify's colored header gradients so the riot shows */
+.main-home-homeHeader,
+.main-entityHeader-backgroundColor,
+.main-entityHeader-overlay,
+.main-actionBarBackground-background,
+.x-entityHeader-overlay,
+.x-actionBarBackground-background,
+.main-topBar-background {
+	background-color: transparent !important;
+	background-image: none !important;
+}
+.main-topBar-overlay {
+	background-color: var(--riot-panel-solid) !important;
+}
+
+/* ---------- Grain + scanlines overlay ---------- */
+body::before,
+body::after {
+	content: "";
+	position: fixed;
+	pointer-events: none;
+	z-index: 2147483000;
+}
+body::before {
+	inset: 0;
+	background: repeating-linear-gradient(to bottom, transparent 0 2px, rgba(0, 0, 0, 0.22) 2px 3px);
+	opacity: 0.35;
+}
+body::after {
+	inset: -50%;
+	opacity: 0.06;
+	background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+	animation: riot-grain 0.9s steps(5) infinite;
+}
+@keyframes riot-grain {
+	0% { transform: translate(0, 0); }
+	20% { transform: translate(-4%, 3%); }
+	40% { transform: translate(3%, -5%); }
+	60% { transform: translate(-6%, -2%); }
+	80% { transform: translate(5%, 4%); }
+	100% { transform: translate(0, 0); }
+}
+
+/* ---------- Typography ---------- */
+.Root__main-view h1,
+.main-entityHeader-title h1,
+.main-entityHeader-titleText {
+	font-family: var(--riot-display) !important;
+	text-transform: uppercase;
+	letter-spacing: 0.01em;
+	font-weight: 400 !important;
+	text-shadow:
+		3px 3px 0 rgba(var(--spice-rgb-button), 0.9),
+		-1px -1px 0 #000;
+}
+.Root__main-view section h2,
+.Root__main-view section h2 a {
+	font-family: var(--riot-display) !important;
+	text-transform: uppercase;
+	font-weight: 400 !important;
+	letter-spacing: 0.03em;
+}
+.main-entityHeader-metaData,
+.main-type-mesto,
+.main-nowPlayingBar-left [data-testid="context-item-info-subtitles"],
+.playback-bar__progress-time-elapsed,
+.playback-bar__progress-time {
+	font-family: var(--riot-mono) !important;
+}
+
+/* Glitch shake (toggled by theme.js) */
+body.riot-glitch .Root__main-view h1 {
+	animation: riot-shake 0.18s steps(2) infinite;
+	text-shadow:
+		-3px 0 0 rgba(0, 255, 230, 0.7),
+		3px 0 0 rgba(var(--spice-rgb-button), 0.9);
+}
+@keyframes riot-shake {
+	0% { transform: translate(0, 0) skewX(0); }
+	50% { transform: translate(-3px, 1px) skewX(-4deg); }
+	100% { transform: translate(2px, -1px) skewX(3deg); }
+}
+
+::selection {
+	background: var(--spice-button);
+	color: #000;
+}
+
+/* ---------- Cards: taped-up flyers ---------- */
+.main-card-card {
+	background: rgba(12, 9, 11, 0.55) !important;
+	border: 1px solid rgba(255, 255, 255, 0.06);
+	border-radius: 2px !important;
+	transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+.main-card-card:hover {
+	background: rgba(20, 12, 15, 0.85) !important;
+	transform: rotate(-1.2deg) translateY(-2px);
+	box-shadow: 6px 6px 0 rgba(var(--spice-rgb-button), 0.85);
+}
+.main-gridContainer-gridContainer > :nth-child(even) .main-card-card:hover,
+.main-card-card:nth-child(even):hover {
+	transform: rotate(1.2deg) translateY(-2px);
+}
+.main-card-card img,
+.main-cardImage-image {
+	border-radius: 0 !important;
+	filter: contrast(1.08) saturate(0.9);
+}
+
+/* ---------- Track list ---------- */
+.main-trackList-trackListRow:hover {
+	background: rgba(var(--spice-rgb-button), 0.12) !important;
+}
+.main-trackList-trackListRow[aria-selected="true"],
+.main-trackList-selected {
+	background: rgba(var(--spice-rgb-button), 0.22) !important;
+}
+
+/* ---------- Buttons ---------- */
+.main-playButton-PlayButton button span,
+[data-testid="play-button"] span,
+.encore-bright-accent-set {
+	box-shadow: 4px 4px 0 #000 !important;
+}
+.main-playButton-PlayButton:hover button span,
+[data-testid="play-button"]:hover span {
+	animation: riot-thrash 0.25s steps(2) infinite;
+}
+@keyframes riot-thrash {
+	0% { transform: rotate(-4deg) scale(1.04); }
+	100% { transform: rotate(4deg) scale(1.04); }
+}
+
+/* ---------- Now playing bar: checkerboard strip ---------- */
+.Root__now-playing-bar {
+	position: relative;
+}
+.Root__now-playing-bar::before {
+	content: "";
+	position: absolute;
+	left: 0;
+	right: 0;
+	top: 0;
+	height: 6px;
+	background: repeating-conic-gradient(#0a0809 0 25%, #e9e3e3 0 50%) 0 0 / 12px 12px;
+	opacity: 0.55;
+	animation: riot-checker 2.4s linear infinite;
+	pointer-events: none;
+}
+@keyframes riot-checker {
+	to { background-position: 24px 0; }
+}
+
+/* Progress bar: hazard stripes while filled */
+.x-progressBar-fillColor,
+.playback-progressbar .x-progressBar-fillColor {
+	background: repeating-linear-gradient(-45deg, var(--spice-button) 0 6px, rgba(var(--spice-rgb-button), 0.55) 6px 10px) !important;
+	background-size: 28px 100% !important;
+	animation: riot-stripes 1.2s linear infinite;
+}
+@keyframes riot-stripes {
+	to { background-position: 28px 0; }
+}
+
+/* ---------- Misc ---------- */
+.os-scrollbar-handle {
+	background: rgba(var(--spice-rgb-button), 0.45) !important;
+	border-radius: 0 !important;
+}
+.os-scrollbar-handle:hover {
+	background: rgba(var(--spice-rgb-button), 0.8) !important;
+}
+input {
+	border-radius: 0 !important;
+}
+.main-trackList-playingIcon {
+	filter: grayscale(1) brightness(2);
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+	body::after,
+	.Root__now-playing-bar::before,
+	.x-progressBar-fillColor,
+	.main-playButton-PlayButton:hover button span,
+	[data-testid="play-button"]:hover span,
+	body.riot-glitch .Root__main-view h1 {
+		animation: none !important;
+	}
+}
+
+/* Library sidebar: only the outer panel gets the dark glass, inner layers stay clear */
+.Root__nav-bar {
+	--background-base: transparent;
+}
+.main-yourLibraryX-libraryContainer,
+.main-yourLibraryX-entryPoints {
+	background-color: transparent !important;
+}
+
+/* Punk overlay canvas (theme.js): above the UI, never blocks clicks */
+#riot-punk {
+	position: fixed;
+	inset: 0;
+	width: 100vw;
+	height: 100vh;
+	z-index: 50;
+	pointer-events: none;
+}
+
+/* Main view: only the outer container is dark glass; inner layers stay clear
+   (stops the panels from stacking into a solid block) */
+.Root__main-view {
+	--background-base: transparent;
+}
+.main-view-container {
+	background-color: var(--riot-panel) !important;
+}
+/* Spotify's per-page tinted header (the grey/colored block on Home) */
+.main-view-container [style^="background-color"] {
+	background-color: transparent !important;
+}
+/* Sticky track-list header still needs something behind it */
+.main-trackList-trackListHeader,
+.main-trackList-trackListHeaderStuck {
+	background-color: var(--riot-panel-solid) !important;
+}

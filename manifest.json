@@ -1,0 +1,13 @@
+[
+  {
+    "name": "EmoRiot",
+    "description": "Emo / punk rock theme: animated checkerboard, smoke, embers, glitches and a head-banging punk guitarist that plays along with your music.",
+    "preview": "preview.png",
+    "readme": "README.md",
+    "usercss": "user.css",
+    "schemes": "color.ini",
+    "include": ["https://raw.githubusercontent.com/hoshischaam/spicetify-emoriot/main/theme.js"],
+    "authors": [{ "name": "hoshischaam", "url": "https://github.com/hoshischaam" }],
+    "tags": ["dark", "animated", "punk", "emo", "rock"]
+  }
+]
