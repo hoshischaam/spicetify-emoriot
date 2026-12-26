@@ -285,3 +285,68 @@ input {
 .main-trackList-trackListHeaderStuck {
 	background-color: var(--riot-panel-solid) !important;
 }
+
+/* ---------- Top bar: Home + search never overlap the app buttons ----------
+   Spotify centers Home/search with position:absolute, ignoring how wide the left
+   buttons are (worse on Windows: menu button + window controls). Keep all groups
+   in the flex flow: centered when there is room, pushed aside when there isn't. */
+.Root__globalNav {
+	column-gap: 20px;
+}
+.main-globalNav-historyButtonsContainer {
+	flex: 1 0 0 !important;
+	min-width: max-content;
+}
+.main-globalNav-searchSection {
+	position: static !important;
+	flex: 0 1 546px !important;
+	width: auto !important;
+	min-width: 0;
+}
+.main-globalNav-searchContainer {
+	flex: 1 1 auto;
+	width: 100% !important;
+	min-width: 0 !important;
+	max-width: 546px;
+	column-gap: 8px;
+}
+.main-globalNav-searchContainer > button {
+	margin-inline-start: 0 !important;
+}
+.main-globalNav-searchInputSection {
+	flex: 1 1 auto;
+	min-width: 0;
+	padding-inline: 0 !important;
+}
+.main-globalNav-contentRight {
+	flex: 1 0 0 !important;
+	min-width: max-content;
+	justify-content: flex-end;
+}
+/* Small windows: the app buttons scroll instead of squeezing the search bar */
+@media (max-width: 1050px) {
+	.Root__globalNav {
+		column-gap: 12px;
+	}
+	.main-globalNav-historyButtonsContainer {
+		flex: 0 1 auto !important;
+		min-width: 0;
+	}
+	.main-globalNav-historyButtonsWrapper {
+		min-width: 0;
+		column-gap: 12px !important;
+	}
+	.main-globalNav-historyButtonsWrapper > * {
+		flex-shrink: 0;
+	}
+	.main-globalNav-historyButtonsWrapper > .custom-navlinks-scrollable_container {
+		flex: 0 1 auto;
+		min-width: 48px;
+	}
+	.main-globalNav-searchSection {
+		flex: 1 0 104px !important;
+	}
+	.main-globalNav-contentRight {
+		flex: 0 0 auto !important;
+	}
+}
